@@ -1,0 +1,25 @@
+# Base PostgreSQL locale, pour le développement uniquement.
+# Les scripts de db/ sont exécutés au premier démarrage, dans l'ordre alphabétique.
+# Pour repartir de zéro : docker compose down -v
+
+services:
+  db:
+    image: postgres:18
+    container_name: billetterie-db
+    environment:
+      POSTGRES_USER: billetterie
+      # Mot de passe de dev, valable uniquement sur ta machine.
+      # Surchargeable via un fichier .env (ignoré par Git).
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-dev_only_password}
+      POSTGRES_DB: billetterie
+    ports:
+      # Accessible uniquement depuis ta machine (pas depuis le réseau).
+      # Port 5433 pour ne pas entrer en conflit avec un PostgreSQL local éventuel.
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - ./db:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U billetterie -d billetterie"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
