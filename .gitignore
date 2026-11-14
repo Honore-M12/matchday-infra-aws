@@ -1,0 +1,41 @@
+# Terraform : plugins locaux, state et plans
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+tfplan
+crash.log
+override.tf
+override.tf.json
+
+# Terraform : variables secrètes (les .tfvars normaux sont commités)
+secret.tfvars
+*.secret.tfvars
+
+# Ansible : mot de passe du Vault (les fichiers chiffrés, eux, sont commités)
+.vault_pass
+*.vault_pass
+vault-password*
+
+# Clés et identifiants
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+.aws/
+*accessKeys*.csv
+*credentials*.csv
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Éditeurs et système
+.idea/
+.vscode/
+*.swp
+.DS_Store
