@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Billetterie matchs</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#/">Billetterie matchs</a>
+    <label class="user-pick">
+      Acheteur de test
+      <select id="user-select"></select>
+    </label>
+  </header>
+
+  <main id="view" aria-live="polite"></main>
+
+  <!-- config.js contient l'adresse de l'API : c'est le seul fichier qui change selon l'environnement -->
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
